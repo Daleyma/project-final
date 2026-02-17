@@ -1,7 +1,7 @@
 #  https://docs.spring.io/spring-boot/docs/current/reference/html/common-application-properties.html
 app:
-  host-url: http://localhost:8080
-  test-mail: cgjirafinal@gmail.com
+  host-url: ${APP_HOST_URL:http://localhost:8080}
+  test-mail: ${APP_TEST_MAIL}
   templates-update-cache: 5s
   mail-sending-props:
     core-pool-size: 8
@@ -16,7 +16,7 @@ spring:
 
     # validate db by model
     hibernate:
-      ddl-auto: validate
+      ddl-auto: update #validate #update
 
     properties:
       #  http://docs.jboss.org/hibernate/orm/5.3/userguide/html_single/Hibernate_User_Guide.html#configurations
@@ -26,9 +26,11 @@ spring:
         # https://stackoverflow.com/questions/21257819/what-is-the-difference-between-hibernate-jdbc-fetch-size-and-hibernate-jdbc-batc
         jdbc.batch_size: 20
   datasource:
-    url: jdbc:postgresql://localhost:5432/jira
-    username: jira
-    password: CodeGymJira
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: ${DB_DRIVER}
+    #password: CodeGymJira
 
   liquibase:
     changeLog: "classpath:db/changelog.sql"
@@ -51,13 +53,13 @@ spring:
       client:
         registration:
           github:
-            client-id: Ov23lixZ3fZs8lK1Favs
-            client-secret: 082593c10c56c20ef971674e01b1888cad11d5cf
+            client-id: ${OAUTH_GITHUB_CLIENT_ID}
+            client-secret: ${OAUTH_GITHUB_CLIENT_SECRET}
             scope:
               - email
           google:
-            client-id: 402741404180-p4869n0mc6q8asg0pou45lbejc89pvin.apps.googleusercontent.com
-            client-secret: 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
+            client-id: ${OAUTH_GOOGLE_CLIENT_ID}
+            client-secret: ${OAUTH_GOOGLE_CLIENT_SECRET}
             scope:
               - email
               - profile
@@ -66,8 +68,8 @@ spring:
             client-secret: ec0cd4af250938789118ae8dae51fb66
             scope: email
           gitlab:
-            client-id: de8dd2c629a08481d935e519ae4636634e97d74c1cab7fcbcb47e920e1ac1965
-            client-secret: gloas-74923caa0ca5708d7b3761335c6043cb5343ae1ee2a9da3dba9539183710cf20
+            client-id: ${OAUTH_GITLAB_CLIENT_ID}
+            client-secret: ${OAUTH_GITLAB_CLIENT_SECRET} #gloas-74923caa0ca5708d7b3761335c6043cb5343ae1ee2a9da3dba9539183710cf20
             client-name: GitLab
             redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
             authorization-grant-type: authorization_code
@@ -86,7 +88,7 @@ spring:
 
   sql:
     init:
-      mode: always
+      mode: never #always
 
   mail:
     properties:
@@ -95,10 +97,10 @@ spring:
           starttls:
             enable: true
           auth: true
-    host: smtp.gmail.com
-    username: cgjirafinal@gmail.com
-    password: YJMN4dJg8Lmo
-    port: 587
+    host: ${MAIL_HOST} #smtp.gmail.com
+    username: ${MAIL_USER}
+    password: ${MAIL_PASSWORD}
+    port: ${MAIL_PORT} #587
   thymeleaf.check-template-location: false
 
   mvc.throw-exception-if-no-handler-found: true
@@ -110,6 +112,8 @@ logging:
     com.codegym.jira: DEBUG
     com.codegym.jira.common.config.MvcConfig: WARN
     org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver: DEBUG
+    org.springframework.orm.jpa: DEBUG
+    org.hibernate.engine.transaction.internal.TransactionImpl: DEBUG
 
 server:
   #  https://springdoc.org/index.html#how-can-i-deploy-springdoc-openapi-ui-behind-a-reverse-proxy
