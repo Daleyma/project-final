@@ -1,5 +1,6 @@
 --liquibase formatted sql
 
+--changeset system:drop-tables runOnChange:false
 DROP TABLE IF EXISTS USER_ROLE;
 DROP TABLE IF EXISTS CONTACT;
 DROP TABLE IF EXISTS MAIL_CASE;
@@ -31,7 +32,7 @@ SEQUENCE IF EXISTS ATTACHMENT_ID_SEQ;
 DROP TABLE IF EXISTS USERS;
 DROP
 SEQUENCE IF EXISTS USERS_ID_SEQ;
-
+--changeset system:create-tables runOnChange:false
 create table PROJECT
 (
     ID bigserial primary key,
@@ -106,7 +107,7 @@ create table CONTACT
 (
     ID    bigint       not null,
     CODE  varchar(32)  not null,
-    VALUE varchar(256) not null,
+    CONTACT_VALUE varchar(256) not null,
     primary key (ID, CODE),
     constraint FK_CONTACT_PROFILE foreign key (ID) references PROFILE (ID) on delete cascade
 );
@@ -189,7 +190,7 @@ create table USER_ROLE
     constraint UK_USER_ROLE unique (USER_ID, ROLE),
     constraint FK_USER_ROLE foreign key (USER_ID) references USERS (ID) on delete cascade
 );
-
+--changeset system:insert-references runOnChange:false
 --============ References =================
 insert into REFERENCE (CODE, TITLE, REF_TYPE)
 -- TASK
@@ -241,7 +242,7 @@ values ('assigned', 'Assigned', 6, '1'),
        ('test', 'Test', 3, 'done,in_progress,canceled'),
        ('done', 'Done', 3, 'canceled'),
        ('canceled', 'Canceled', 3, null);
-
+--changeset system:alter-tables runOnChange:false
 alter table SPRINT rename COLUMN TITLE to CODE;
 alter table SPRINT
     alter column CODE type varchar (32);
