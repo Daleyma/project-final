@@ -44,7 +44,6 @@ public class ProfileTestData {
                         new ContactTo("website", "new.com"),
                         new ContactTo("github", "newGitHub"),
                         new ContactTo("tg", "newTg"),
-                        new ContactTo("facebook", "newFacebook"),
                         new ContactTo("linkedin", "newLinkedin")));
     }
 
@@ -57,7 +56,6 @@ public class ProfileTestData {
                 new Contact(id, "website", "new.com"),
                 new Contact(id, "github", "newGitHub"),
                 new Contact(id, "tg", "newTg"),
-                new Contact(id, "facebook", "newFacebook"),
                 new Contact(id, "linkedin", "newLinkedin")));
         return profile;
     }
