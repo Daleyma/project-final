@@ -9503,10 +9503,6 @@ readers do not read off random characters that represent icons */
     content: "\f378";
 }
 
-.fa-facebook-f:before {
-    content: "\f39e";
-}
-
 .fa-square-google-plus:before {
     content: "\f0d4";
 }
@@ -9651,10 +9647,6 @@ readers do not read off random characters that represent icons */
     content: "\f2d7";
 }
 
-.fa-facebook-messenger:before {
-    content: "\f39f";
-}
-
 .fa-audible:before {
     content: "\f373";
 }
@@ -9729,14 +9721,6 @@ readers do not read off random characters that represent icons */
 
 .fa-tiktok:before {
     content: "\e07b";
-}
-
-.fa-square-facebook:before {
-    content: "\f082";
-}
-
-.fa-facebook-square:before {
-    content: "\f082";
 }
 
 .fa-renren:before {
@@ -9817,10 +9801,6 @@ readers do not read off random characters that represent icons */
 
 .fa-cmplid:before {
     content: "\e360";
-}
-
-.fa-facebook:before {
-    content: "\f09a";
 }
 
 .fa-gripfire:before {
